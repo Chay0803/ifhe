@@ -1,0 +1,22 @@
+{
+  "accreditations": [
+    {"body": "NAAC", "detail": "IFHE has received NAAC Accreditation A++ Grade with Institutional CGPA 3.59 out of 4. The peer team visited during September 7-9, 2022."},
+    {"body": "AACSB", "detail": "IBS Hyderabad is a Business Education Alliance Member of the Association to Advance Collegiate Schools of Business (AACSB), USA."},
+    {"body": "SAQS", "detail": "IBS Hyderabad was among the first three B-Schools in South Asia to be SAQS accredited by AMDISA in 2006 and was re-accredited for five years from August 2020 to August 2025."},
+    {"body": "UGC", "detail": "IFHE is recognized as a deemed-to-be University under Section 3 of the UGC Act, 1956, with UGC approvals and documents listed on the official website."},
+    {"body": "QS I-GAUGE", "detail": "IFHE received the QS I-GAUGE E-LEAD certificate for e-learning excellence for academic digitisation."},
+    {"body": "AICTE", "detail": "The official website lists AICTE approvals and Extension of Approval documents for multiple academic years."},
+    {"body": "NASSCOM", "detail": "IFHE received a NASSCOM award of recognition for fastest completion of Future Tech Courses by students among institutions in Telangana on November 21, 2023."}
+  ],
+  "memberships": [
+    "Association of Indian Universities (AIU)",
+    "Association of Commonwealth Universities (ACU)"
+  ],
+  "rankings_and_quality_signals": [
+    "NAAC A++ grade with CGPA 3.59 out of 4",
+    "AACSB Business Education Alliance membership for IBS Hyderabad",
+    "SAQS accreditation for IBS Hyderabad",
+    "QS I-GAUGE E-LEAD certificate",
+    "AIU and ACU membership"
+  ]
+}

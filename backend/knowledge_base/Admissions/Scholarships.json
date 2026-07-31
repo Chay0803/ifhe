@@ -1,0 +1,25 @@
+{
+  "scholarships": [
+    {
+      "name": "Merit Scholarship",
+      "eligibility": "Students securing top ranks in the IFHE entrance test or national-level exams (CAT/JEE/etc.).",
+      "benefit": "Up to 50% tuition fee waiver, tiered by rank/score."
+    },
+    {
+      "name": "Academic Excellence Scholarship",
+      "eligibility": "Students with 90%+ in Class XII (for UG programs) or 75%+ in qualifying degree (for PG programs).",
+      "benefit": "Up to 25% tuition fee waiver for the first year, renewable based on academic performance."
+    },
+    {
+      "name": "Sports & Extracurricular Scholarship",
+      "eligibility": "Students with state/national level achievements in sports, arts or cultural activities.",
+      "benefit": "Up to 20% tuition fee waiver."
+    },
+    {
+      "name": "Need-Based Financial Assistance",
+      "eligibility": "Students demonstrating genuine financial need, subject to document verification.",
+      "benefit": "Partial fee waiver or education loan facilitation assistance."
+    }
+  ],
+  "note": "Scholarships are subject to annual review and renewal criteria based on continued academic performance. Final scholarship decisions rest with the IFHE Scholarship Committee."
+}

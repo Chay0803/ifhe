@@ -1,0 +1,82 @@
+{
+  "level": "Doctoral",
+  "programs": [
+    {
+      "id": "phd-management",
+      "school": "ICFAI Business School",
+      "name": "Ph.D in Management",
+      "duration": "3-5 Years",
+      "eligibility": "Master's degree in Management/Commerce/related discipline with minimum 55% aggregate marks; valid UGC-NET/state SET or IFHE Research Aptitude Test.",
+      "overview": "A full-time/part-time doctoral program focused on original research in finance, marketing, HR, operations or business analytics, guided by experienced faculty mentors.",
+      "curriculum_highlights": ["Research Methodology Coursework", "Comprehensive Examination", "Thesis Research", "Publication Requirements"],
+      "career_opportunities": ["Academia / Professorship", "Corporate Research Roles", "Think Tanks & Policy Research"],
+      "admission_process": "Written test followed by Research Proposal presentation and Interview."
+    },
+    {
+      "id": "phd-engineering",
+      "school": "ICFAI Tech School",
+      "name": "Ph.D (Engineering) - Full-time / Part-time",
+      "duration": "3-5 Years",
+      "eligibility": "M.Tech/M.E or equivalent with minimum 55% aggregate marks; valid GATE/UGC-NET preferred.",
+      "overview": "Doctoral research in engineering areas including computer science, artificial intelligence, machine learning, IoT and data systems.",
+      "curriculum_highlights": ["Advanced Research Methods", "Comprehensive Examination", "Thesis Research", "Publication in peer-reviewed journals"],
+      "career_opportunities": ["Academia", "R&D roles in industry", "Research Scientist"],
+      "admission_process": "Written test followed by Research Proposal presentation and Interview."
+    },
+    {
+      "id": "phd-basic-sciences-humanities",
+      "school": "ICFAI Tech School",
+      "name": "Ph.D (Basic Sciences & Humanities) - Full-time / Part-time",
+      "duration": "3-5 Years",
+      "eligibility": "Master's degree in a relevant basic sciences/humanities discipline as per IFHE doctoral admission norms.",
+      "overview": "A doctoral program for research in basic sciences and humanities disciplines.",
+      "curriculum_highlights": ["Research Methodology", "Comprehensive Examination", "Thesis Research", "Publication Requirements"],
+      "career_opportunities": ["Academia", "Research Roles", "Policy/Institutional Research", "Higher research careers"],
+      "admission_process": "As per IFHE doctoral admissions process, normally including test/interview or research proposal evaluation."
+    },
+    {
+      "id": "phd-law",
+      "school": "ICFAI Law School",
+      "name": "Ph.D (Law) (Full-time / Part-time)",
+      "duration": "3-5 Years",
+      "eligibility": "Master's degree in Law or related discipline as per ICFAI Law School doctoral admission norms.",
+      "overview": "A doctoral research program in law and legal studies.",
+      "curriculum_highlights": ["Legal Research Methodology", "Comprehensive Examination", "Thesis Research", "Publication Requirements"],
+      "career_opportunities": ["Academia", "Legal Research", "Policy Research", "Think Tanks"],
+      "admission_process": "As per ICFAI Law School doctoral admissions process."
+    },
+    {
+      "id": "llm-phd-law",
+      "school": "ICFAI Law School",
+      "name": "LLM-Ph.D in Law",
+      "duration": "As per ICFAI Law School doctoral program structure",
+      "eligibility": "As per ICFAI Law School LLM-Ph.D admission norms.",
+      "overview": "An integrated LLM-Ph.D pathway in Law offered by ICFAI Law School.",
+      "curriculum_highlights": ["Advanced Legal Research", "Research Methodology", "Doctoral Coursework", "Thesis Research"],
+      "career_opportunities": ["Academia", "Legal Research", "Policy Research", "Advanced Legal Practice"],
+      "admission_process": "As per ICFAI Law School doctoral admissions process."
+    },
+    {
+      "id": "phd-economics",
+      "school": "ICFAI School of Social Sciences",
+      "name": "Ph.D (Economics)",
+      "duration": "3-5 Years",
+      "eligibility": "Master's degree in Economics or related discipline as per IFHE doctoral admission norms.",
+      "overview": "A doctoral program focused on original research in economics.",
+      "curriculum_highlights": ["Research Methodology", "Econometrics", "Thesis Research", "Publication Requirements"],
+      "career_opportunities": ["Academia", "Economic Research", "Policy Research", "Think Tanks"],
+      "admission_process": "As per IFHE doctoral admissions process."
+    },
+    {
+      "id": "phd-development-studies-public-policy",
+      "school": "ICFAI School of Social Sciences",
+      "name": "Ph.D (Development Studies and Public Policy)",
+      "duration": "3-5 Years",
+      "eligibility": "Master's degree in a relevant social sciences/public policy discipline as per IFHE doctoral admission norms.",
+      "overview": "A doctoral program focused on development studies, public policy and related social science research.",
+      "curriculum_highlights": ["Research Methodology", "Public Policy", "Development Studies", "Thesis Research"],
+      "career_opportunities": ["Academia", "Policy Research", "Development Sector Research", "Think Tanks"],
+      "admission_process": "As per IFHE doctoral admissions process."
+    }
+  ]
+}

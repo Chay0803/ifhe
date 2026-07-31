@@ -1,0 +1,16 @@
+{
+  "academic_year": "2026-27",
+  "status": "Admissions are open for 2026.",
+  "official_calendar_links": [
+    {"program": "UG Common Academic Calendar", "available_years": ["2026-27"]},
+    {"program": "MBA", "available_years": ["2026-28", "2025-27", "2024-26", "2023-25", "2023-24", "2022-24", "2021-23", "2020-22", "2019-21", "2018-20", "2017-19", "2016-18"]},
+    {"program": "BBA", "available_years": ["2024-28", "2023-27", "2023-24", "2022-25", "2021-24", "2020-23", "2019-22", "2018-21", "2017-20", "2016-19"]},
+    {"program": "BBA LLB / BA LLB / BAJ LLB", "available_years": ["2024-25", "2023-24", "2022-2023", "2021-22", "2020-21", "2019-20", "2018-19", "2017-18", "2016-17"]},
+    {"program": "M.Sc Economics", "available_years": ["2025-27"]},
+    {"program": "B.Com", "available_years": ["2024-28", "2023-27"]},
+    {"program": "MA Economics", "available_years": ["2024-26", "2023-25", "2022-24"]},
+    {"program": "BA Economics / B.Sc Psychology", "available_years": ["2024-2028"]},
+    {"program": "BA Economics", "available_years": ["2023-27", "2022-25", "2021-24", "2020-23", "2019-22"]}
+  ],
+  "note": "The official IFHE academic calendar page provides downloadable calendars by program and batch year. Exact class dates, exams, holidays and orientation details should be confirmed from the linked calendar for the chosen program."
+}

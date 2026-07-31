@@ -1,0 +1,51 @@
+{
+  "schools": [
+    {
+      "name": "ICFAI Business School",
+      "short_name": "IBS",
+      "description": "Faculty of Management offering BBA, MBA, Executive MBA and Ph.D programs with management education, case-based learning and corporate connect.",
+      "program_levels": ["Undergraduate", "Postgraduate", "Doctoral"],
+      "programs": ["BBA", "BBA AI & Data Science", "BBA Cloud Computing & Cyber Security", "MBA", "Executive MBA", "Ph.D in Management"]
+    },
+    {
+      "name": "ICFAI Tech School",
+      "short_name": "IcfaiTech / Faculty of Science & Technology",
+      "description": "Offers engineering, computer applications, science, M.Tech, M.Sc and doctoral programs, with emphasis on innovation, professional body activities and technical clubs.",
+      "program_levels": ["Undergraduate", "Postgraduate", "Doctoral"],
+      "departments": ["Computer Science & Engineering", "AI & Data Science", "Electronics & Communication", "Mechanical Engineering", "Basic Sciences"]
+    },
+    {
+      "name": "ICFAI School of Architecture",
+      "short_name": "ISArch",
+      "description": "Architecture school offering B.Arch and design-led architectural education.",
+      "program_levels": ["Undergraduate"],
+      "programs": ["B.Arch"]
+    },
+    {
+      "name": "ICFAI Law School",
+      "short_name": "Faculty of Law",
+      "description": "Offers integrated law, LLM, professional law programs, Ph.D law pathways and certificate programs, with moot court, internships and legal career preparation.",
+      "program_levels": ["Undergraduate", "Postgraduate", "Doctoral", "Certificate"],
+      "programs": ["BA LLB Hons", "BBA LLB Hons", "BAJ LLB Hons", "One Year LLM", "One Year LLM Professional Program", "Ph.D Law", "LLM-Ph.D in Law", "Law Certificate Programs"]
+    },
+    {
+      "name": "ICFAI School of Social Sciences",
+      "short_name": "ISoSS",
+      "description": "Offers economics, psychology, commerce, economics & data science, MA/M.Sc Economics and doctoral programs in economics, development studies and public policy.",
+      "program_levels": ["Undergraduate", "Postgraduate", "Doctoral"],
+      "programs": ["BA Economics", "B.Com", "B.Sc Psychology", "B.Sc Economics & Data Science", "MA / M.Sc Economics", "Ph.D Economics", "Ph.D Development Studies and Public Policy"]
+    },
+    {
+      "name": "IFHE Bangalore Off-Campus Center",
+      "short_name": "IFHE Bangalore",
+      "description": "Off-campus center at Bangalore with IBS Bengaluru, Faculty of Law Bengaluru and IcfaiTech Bengaluru offerings.",
+      "programs": ["BBA", "MBA", "BCA", "BBA LLB Hons"]
+    },
+    {
+      "name": "Centre for Distance & Online Education",
+      "short_name": "CDOE",
+      "description": "Offers online and distance learning programs.",
+      "programs": ["Online BBA", "Online MBA", "Distance BBA", "Distance MBA"]
+    }
+  ]
+}

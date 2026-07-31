@@ -1,0 +1,11 @@
+{
+  "general_eligibility": [
+    {"level": "Undergraduate (BBA/BA LLB)", "criteria": "10+2 pass in any stream with minimum 45-50% aggregate marks (varies by program)."},
+    {"level": "Undergraduate (B.Tech)", "criteria": "10+2 with Physics, Chemistry, Mathematics and minimum 60% aggregate marks."},
+    {"level": "Postgraduate (MBA)", "criteria": "Bachelor's degree in any discipline with minimum 50% aggregate marks."},
+    {"level": "Postgraduate (M.Tech)", "criteria": "B.Tech/B.E in relevant discipline with minimum 55% aggregate marks."},
+    {"level": "Postgraduate (LLM)", "criteria": "LLB/BA LLB with minimum 50% aggregate marks."},
+    {"level": "Doctoral (Ph.D)", "criteria": "Relevant Master's degree with minimum 55% aggregate marks; valid UGC-NET/GATE/SET or IFHE Research Aptitude Test."}
+  ],
+  "note": "Exact eligibility criteria may have minor variations by specialization; refer to program-specific eligibility for precise figures."
+}

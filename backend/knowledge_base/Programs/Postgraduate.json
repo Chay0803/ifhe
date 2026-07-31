@@ -1,0 +1,148 @@
+{
+  "level": "Postgraduate",
+  "programs": [
+    {
+      "id": "pg-mba",
+      "school": "ICFAI Business School",
+      "name": "MBA",
+      "duration": "2 Years (4 Semesters)",
+      "eligibility": "Bachelor's degree in any discipline with minimum 50% aggregate marks from a recognized university; valid CAT/MAT/XAT/CMAT/IBSAT score preferred.",
+      "overview": "A flagship postgraduate management program offering specializations in Finance, Marketing, HR, Operations and Business Analytics, delivered through case studies, live projects and industry mentorship.",
+      "curriculum_highlights": ["Corporate Finance", "Strategic Marketing", "Business Analytics", "Operations Management", "Summer Internship", "Specialization Electives"],
+      "career_opportunities": ["Management Consultant", "Business Analyst", "Marketing Manager", "Financial Analyst", "Product Manager"],
+      "admission_process": "Based on CAT/MAT/XAT/CMAT/IBSAT score, followed by Group Discussion and Personal Interview."
+    },
+    {
+      "id": "pg-executive-mba",
+      "school": "ICFAI Business School",
+      "name": "Executive MBA",
+      "duration": "As per IBS Executive MBA structure",
+      "eligibility": "As per IBS Executive MBA admission norms.",
+      "overview": "A postgraduate management program designed for working professionals and experienced learners.",
+      "curriculum_highlights": ["Leadership", "Strategy", "Finance", "Marketing", "Applied Management Project"],
+      "career_opportunities": ["Leadership Roles", "Senior Management", "Business Consulting", "Career Advancement"],
+      "admission_process": "As per IBS Executive MBA admissions process."
+    },
+    {
+      "id": "pg-mtech-cse-aiml",
+      "school": "ICFAI Tech School",
+      "name": "M.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+      "duration": "2 Years (4 Semesters)",
+      "eligibility": "B.Tech/B.E in CSE/IT or related discipline with minimum 55% aggregate marks; valid GATE score preferred.",
+      "overview": "An advanced computer science program focused on artificial intelligence, machine learning and research-oriented computing.",
+      "curriculum_highlights": ["Advanced Algorithms", "AI & Machine Learning", "Deep Learning", "Research Project", "Thesis"],
+      "career_opportunities": ["Senior Software Engineer", "AI/ML Engineer", "Research Associate", "PhD (further studies)"],
+      "admission_process": "Based on GATE score or IFHE entrance test, followed by Personal Interview."
+    },
+    {
+      "id": "pg-mtech-vlsi",
+      "school": "ICFAI Tech School",
+      "name": "M.Tech in VLSI",
+      "duration": "2 Years (4 Semesters)",
+      "eligibility": "B.Tech/B.E in ECE/EEE/Electronics or related discipline as per IFHE Tech School admission norms.",
+      "overview": "A postgraduate engineering program focused on VLSI design, semiconductor systems and advanced electronics.",
+      "curriculum_highlights": ["VLSI Design", "Semiconductor Devices", "Digital IC Design", "EDA Tools", "Thesis/Project"],
+      "career_opportunities": ["VLSI Engineer", "Design Verification Engineer", "Electronics Research Associate", "Higher studies"],
+      "admission_process": "As per IFHE Tech School postgraduate admissions process."
+    },
+    {
+      "id": "pg-mtech-robotics-ai",
+      "school": "ICFAI Tech School",
+      "name": "M.Tech. Robotics with Artificial Intelligence",
+      "duration": "2 Years (4 Semesters)",
+      "eligibility": "B.Tech/B.E in a relevant engineering discipline as per IFHE Tech School admission norms.",
+      "overview": "A postgraduate engineering program focused on robotics and artificial intelligence applications.",
+      "curriculum_highlights": ["Robotics", "Artificial Intelligence", "Automation Systems", "Advanced Control", "Thesis/Project"],
+      "career_opportunities": ["Robotics Engineer", "AI Engineer", "Automation Specialist", "Research Associate"],
+      "admission_process": "As per IFHE Tech School postgraduate admissions process."
+    },
+    {
+      "id": "pg-msc-chemistry",
+      "school": "ICFAI Tech School",
+      "name": "M.Sc. Chemistry",
+      "duration": "2 Years",
+      "eligibility": "Bachelor's degree in Chemistry or related discipline as per IFHE admission norms.",
+      "overview": "A postgraduate science program covering advanced chemistry concepts, laboratory practice and research methods.",
+      "curriculum_highlights": ["Organic Chemistry", "Inorganic Chemistry", "Physical Chemistry", "Laboratory Work", "Research Project"],
+      "career_opportunities": ["Research Assistant", "Lab Analyst", "Quality Control Associate", "Higher studies"],
+      "admission_process": "As per IFHE postgraduate admissions process."
+    },
+    {
+      "id": "pg-msc-physics",
+      "school": "ICFAI Tech School",
+      "name": "M.Sc. Physics",
+      "duration": "2 Years",
+      "eligibility": "Bachelor's degree in Physics or related discipline as per IFHE admission norms.",
+      "overview": "A postgraduate science program covering advanced physics, laboratory learning and research methods.",
+      "curriculum_highlights": ["Classical Mechanics", "Quantum Mechanics", "Electromagnetism", "Laboratory Work", "Research Project"],
+      "career_opportunities": ["Research Assistant", "Lab Associate", "Teaching/Academia after further qualification", "Higher studies"],
+      "admission_process": "As per IFHE postgraduate admissions process."
+    },
+    {
+      "id": "pg-llm",
+      "school": "ICFAI Law School",
+      "name": "One Year LLM Program",
+      "duration": "1 Year (2 Semesters)",
+      "eligibility": "LLB/BA LLB degree with minimum 50% aggregate marks.",
+      "overview": "A postgraduate law program with specializations such as Corporate Law and Constitutional Law, emphasizing research and dissertation work.",
+      "curriculum_highlights": ["Corporate Governance", "Comparative Constitutional Law", "Research Methodology", "Dissertation"],
+      "career_opportunities": ["Legal Consultant", "Corporate Counsel", "Academia", "Legal Research"],
+      "admission_process": "Merit-based on qualifying degree marks and Personal Interview."
+    },
+    {
+      "id": "pg-llm-professional",
+      "school": "ICFAI Law School",
+      "name": "One Year LLM Professional Program (Hybrid Learning)",
+      "duration": "1 Year",
+      "eligibility": "As per ICFAI Law School LLM Professional Program admission norms.",
+      "overview": "A hybrid learning professional LLM program offered by ICFAI Law School.",
+      "curriculum_highlights": ["Advanced Legal Studies", "Hybrid Learning", "Research Methodology", "Professional Legal Learning"],
+      "career_opportunities": ["Legal Consultant", "Corporate Counsel", "Legal Research", "Professional Advancement"],
+      "admission_process": "As per ICFAI Law School postgraduate admissions process."
+    },
+    {
+      "id": "pg-msc-economics",
+      "school": "ICFAI School of Social Sciences",
+      "name": "M.Sc / MA (Economics)",
+      "duration": "2 Years",
+      "eligibility": "Bachelor's degree as per IFHE School of Social Sciences admission norms.",
+      "overview": "A postgraduate economics program focused on economic theory, quantitative methods, policy and research. The IFHE site references M.Sc Economics calendar listings and MA Economics in fresh applicant listings.",
+      "curriculum_highlights": ["Microeconomics", "Macroeconomics", "Econometrics", "Development Economics", "Research Project"],
+      "career_opportunities": ["Economist Trainee", "Research Associate", "Policy Analyst", "Higher studies"],
+      "admission_process": "As per IFHE postgraduate admissions process."
+    },
+    {
+      "id": "pg-mba-bangalore",
+      "school": "IBS Bangalore (Off Campus Center)",
+      "name": "MBA - Bangalore",
+      "duration": "2 Years",
+      "eligibility": "Bachelor's degree as per IBS Bangalore admission norms.",
+      "overview": "A postgraduate management program offered at the IFHE Bangalore off-campus center.",
+      "curriculum_highlights": ["Management Core", "Marketing", "Finance", "HR", "Internship/Project"],
+      "career_opportunities": ["Management Consultant", "Business Analyst", "Marketing Manager", "Financial Analyst"],
+      "admission_process": "As per IBS Bangalore admissions process."
+    },
+    {
+      "id": "pg-online-mba",
+      "school": "Centre for Distance & Online Education",
+      "name": "Online MBA",
+      "duration": "As per CDOE program structure",
+      "eligibility": "As per Centre for Distance & Online Education admission norms.",
+      "overview": "An online postgraduate management program offered through IFHE CDOE.",
+      "curriculum_highlights": ["Management Core", "Strategy", "Finance", "Marketing", "Online Learning Modules"],
+      "career_opportunities": ["Managerial Roles", "Business Analyst", "Career Advancement", "Entrepreneurship"],
+      "admission_process": "As per IFHE Centre for Distance & Online Education admissions process."
+    },
+    {
+      "id": "pg-distance-mba",
+      "school": "Centre for Distance & Online Education",
+      "name": "Distance MBA",
+      "duration": "As per CDOE program structure",
+      "eligibility": "As per Centre for Distance & Online Education admission norms.",
+      "overview": "A distance learning postgraduate management program offered through IFHE CDOE.",
+      "curriculum_highlights": ["Management Core", "Strategy", "Finance", "Marketing", "Distance Learning Modules"],
+      "career_opportunities": ["Managerial Roles", "Business Analyst", "Career Advancement", "Entrepreneurship"],
+      "admission_process": "As per IFHE Centre for Distance & Online Education admissions process."
+    }
+  ]
+}

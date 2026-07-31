@@ -1,0 +1,29 @@
+{
+  "overview": "The Placement Cell at IFHE Hyderabad provides resources and skills to help students pursue career goals. It establishes contact with organizations, arranges interviews, supports industrial visits and coordinates summer internship programs.",
+  "placement_cell": [
+    "Responsible for establishing contact with organizations and arranging student interviews.",
+    "Supports industrial visits and summer internship programs.",
+    "Works under the guidance of the Placement Officer.",
+    "Helps students access campus placement opportunities and prepares them for career goals."
+  ],
+  "placement_highlights": [
+    {"school": "ICFAI Business School", "batch": "Class of 2025", "students_placed": "93%", "national_highest_salary": "Rs. 21.00 LPA", "average_ctc": "Rs. 13.70 LPA"},
+    {"school": "IcfaiTech School", "batch": "Class of 2024", "students_placed": "72%", "highest_package": "Rs. 46 LPA", "average_salary": "Rs. 6.1 LPA"},
+    {"school": "ICFAI Law School", "highest_salary": "Rs. 12.2 LPA", "average_salary": "Rs. 6.5 LPA"}
+  ],
+  "school_wise_career_scope": [
+    {"school": "ICFAI Business School", "detail": "IBS Hyderabad has a strong placement track record, with top companies visiting campus. Students enter sectors such as banking, financial services, FMCG, technology, media, research, sales and marketing."},
+    {"school": "ICFAI Tech School", "detail": "IcfaiTech is committed to helping graduating students access career opportunities through campus placement drives organized throughout the year by placement officers."},
+    {"school": "ICFAI Law School", "detail": "Law graduates can pursue careers in legal practice, corporate sector, international business contracts, information technology, banking and insurance, and ADR practice. The Law School provides placement assistance."}
+  ],
+  "career_development": [
+    "Resume building and profile preparation",
+    "Mock interviews and group discussions",
+    "Aptitude and soft-skills training",
+    "Industrial visits",
+    "Summer internship support",
+    "Pre-placement talks and campus interviews"
+  ],
+  "placement_process": "Pre-placement talks -> assessments or shortlisting -> group discussion where applicable -> personal interview -> offer rollout coordinated by the Placement Cell.",
+  "note": "Placement statistics vary by school, program and graduating batch. Confirm the latest detailed placement report from the specific IFHE school."
+}

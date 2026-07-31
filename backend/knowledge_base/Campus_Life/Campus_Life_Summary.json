@@ -1,0 +1,57 @@
+{
+  "overview": "IFHE campus life is designed to support learning, interaction, student-led activities, cultural diversity, sports, technical engagement and professional development.",
+  "ibs_campus_life": [
+    "Campus spaces are designed to stimulate learning and create a positive student experience.",
+    "The campus provides interaction spaces, communication centers, academic blocks and cafeterias.",
+    "Cafeterias serve hygienic food and support informal student-faculty interaction."
+  ],
+  "icfaitech_campus_life": [
+    "Students actively participate in co-curricular and extra-curricular activities despite a demanding academic schedule.",
+    "Twelve student clubs and committees organize technical, management, sports and socio-cultural events throughout the year.",
+    "Students participate in activities mentored by professional bodies such as ISTE, IEEE, IETE, ACM, CSI and SAE.",
+    "A Student Activities Coordinator and over twenty faculty mentors support student programs.",
+    "Students also participate in inter-university competitions."
+  ],
+  "icfaitech_student_clubs": [
+    "Astitva - Music Club",
+    "Yantrikee - Technical Club",
+    "Asana - Yoga Club",
+    "Dansation - Dance Club",
+    "Game Development Club",
+    "Nexas Club",
+    "Innozant - Entrepreneur's Club",
+    "Paritantra - Environmental Club",
+    "Gambol - Sports Club",
+    "Invictus - Literature Club",
+    "Photography Club",
+    "Spotlit Club"
+  ],
+  "law_school_campus_life": [
+    "The Law School student community is diverse, with students from different states, social and cultural backgrounds.",
+    "The campus offers exposure to different cultures, languages and ways of living.",
+    "The Law School has a national character and celebrates regional festivals such as Sankranti, Diwali, Onam and Holi, along with ethnic functions from multiple regions."
+  ],
+  "events": [
+    {"name": "Aaveg", "detail": "Annual sports event held in December every year."},
+    {"name": "Triti", "detail": "Annual national undergraduate management, technical, legal and cultural fest organized by undergraduate students. Triti 2025 was held in March 2025."}
+  ],
+  "infrastructure": {
+    "academic_infrastructure": "Lecture theatres and classrooms support case pedagogy and are networked with audio-visual tools.",
+    "seminar_halls_and_auditorium": "Seminar halls and auditorium host experts from industry and academia.",
+    "campus_net": "Campus Net supports communication on academics, library, placements, accounts and hostel matters.",
+    "computing": "The campus has a high-speed computer network, licensed software, 150 MBPS internet, Wi-Fi across campus, LAN-enabled classrooms and video conferencing.",
+    "library": "The central library has 75,582 documents, is open 15 hours a day, and is supported by IT infrastructure.",
+    "library_databases": ["EBSCO HOST", "Econlit", "Emerald Management Xtra", "ProQuest", "JSTOR", "ScienceDirect / Elsevier", "Cabell's directory", "CMIE databases", "Capitaline", "Reuters", "Business Insights", "MarketLine"],
+    "library_journals_magazines": "IFHE subscribes to 46 international journals, 62 national journals, access to 5000+ journals through databases, 75 Indian business magazines and 10 international business magazines.",
+    "separate_libraries": "Separate libraries are available in the Faculty of Science & Technology and Faculty of Law."
+  },
+  "clubs_and_activities": [
+    {"name": "Club Aaina", "focus": "Social awareness and women development club of IBS Hyderabad; works on social betterment, NGO visits, health camps, gender sensitization, CSR modules and women empowerment."},
+    {"name": "Club Admire", "focus": "Advertising and branding club of IBS Hyderabad; builds creative branding and advertising skills through client and campus activities."},
+    {"name": "HR Club activities", "focus": "Conducts role plays, quizzes, presentations, live projects, knowledge-sharing sessions, HR internships and HR Week."}
+  ],
+  "student_support": {
+    "ssd_phone": "08417-226663 / 08417-226662",
+    "ssd_hours": "Monday to Friday, 9:30 AM - 5:30 PM"
+  }
+}

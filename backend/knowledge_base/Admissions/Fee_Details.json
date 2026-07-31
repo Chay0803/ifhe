@@ -1,0 +1,21 @@
+{
+  "academic_year": "2026",
+  "overview": "IFHE publishes admission fee, per-semester fee and caution deposit details by program on its official Admission & Program Fee page.",
+  "fees": [
+    {"program": "BA Economics", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 50,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "B.Com", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 60,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "BBA / BBA Hons", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 1,40,000 for BBA Hons as listed", "caution_deposit": "Rs. 10,000"},
+    {"program": "MBA", "admission_fee": "Rs. 75,000", "per_semester_fee": "Rs. 4,00,500", "caution_deposit": "Rs. 10,000"},
+    {"program": "Executive MBA / MBA Weekend Program", "admission_fee": "Rs. 75,000", "per_term_fee": "Rs. 75,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "B.Tech", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 1,40,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "B.Sc", "admission_fee": "Rs. 10,000", "per_semester_fee": "Rs. 50,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "Doctoral programs in IcfaiTech", "admission_fee": "Rs. 40,000", "per_semester_fee": "Rs. 60,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "Doctoral programs in IBS", "admission_fee": "Rs. 40,000", "per_semester_fee": "Rs. 60,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "One Year LLM Program", "admission_fee": "Rs. 10,000", "per_semester_fee": "Rs. 60,000", "caution_deposit": "Rs. 5,000"},
+    {"program": "BA LLB / BBA LLB / BAJ LLB Hons", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 1,40,000", "caution_deposit": "Rs. 10,000"},
+    {"program": "Ph.D in Law / LLM-Ph.D in Law", "admission_fee": "Rs. 20,000", "per_semester_fee": "Rs. 40,000", "caution_deposit": "Rs. 5,000"},
+    {"program": "B.Arch", "admission_fee": "Rs. 20,000", "per_semester_fee": "Refer official fee page", "caution_deposit": "Refer official fee page"},
+    {"program": "M.Tech / M.Sc", "admission_fee": "Rs. 20,000", "per_semester_fee": "Refer official fee page", "caution_deposit": "Rs. 10,000"}
+  ],
+  "note": "Fees can change by academic year and program. Use the official IFHE Admission & Program Fee page for final confirmation before payment."
+}

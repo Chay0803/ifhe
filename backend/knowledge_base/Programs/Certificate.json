@@ -1,0 +1,192 @@
+{
+  "level": "Certificate",
+  "programs": [
+    {
+      "id": "cert-data-analytics",
+      "school": "ICFAI Tech School",
+      "name": "Certificate Program in Data Analytics",
+      "duration": "3 Months",
+      "eligibility": "Any graduate/undergraduate student or working professional.",
+      "overview": "A short-term, industry-oriented certification covering Excel, SQL, Python and data visualization tools for practical analytics skills.",
+      "curriculum_highlights": ["SQL & Excel for Analytics", "Python Basics", "Data Visualization", "Capstone Mini Project"],
+      "career_opportunities": ["Analytics Associate", "Skill add-on for current role"],
+      "admission_process": "Direct enrollment; no entrance exam required."
+    },
+    {
+      "id": "cert-digital-marketing",
+      "school": "ICFAI Business School",
+      "name": "Certificate Program in Digital Marketing",
+      "duration": "2 Months",
+      "eligibility": "Any graduate/undergraduate student or working professional.",
+      "overview": "Covers SEO, social media marketing, performance advertising and analytics for digital-first marketing roles.",
+      "curriculum_highlights": ["SEO & Content Marketing", "Paid Social & Search Ads", "Marketing Analytics"],
+      "career_opportunities": ["Digital Marketing Executive", "Skill add-on for current role"],
+      "admission_process": "Direct enrollment; no entrance exam required."
+    },
+    {
+      "id": "cert-law-advanced-para-legal-services",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Advanced Para Legal Services",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program listed by ICFAI Law School.",
+      "curriculum_highlights": ["Legal Concepts", "Practical Orientation", "Case-based Learning"],
+      "career_opportunities": ["Legal Support Roles", "Skill enhancement for law students/professionals"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-arbitration",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Arbitration",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on arbitration.",
+      "curriculum_highlights": ["Arbitration Law", "Dispute Resolution", "Practical Orientation"],
+      "career_opportunities": ["Legal Support Roles", "Dispute Resolution Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-cyber-laws",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Cyber Laws",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on cyber laws.",
+      "curriculum_highlights": ["Cyber Law", "Digital Evidence", "Data and Technology Law"],
+      "career_opportunities": ["Legal Support Roles", "Cyber Law Support", "Compliance Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-data-protection-laws",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Data Protection Laws",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on data protection laws.",
+      "curriculum_highlights": ["Privacy Law", "Data Protection", "Compliance Basics"],
+      "career_opportunities": ["Legal Support Roles", "Privacy Compliance Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-forensic-science-law",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Forensic Science & Law",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program connecting forensic science and legal practice.",
+      "curriculum_highlights": ["Forensic Science Basics", "Evidence Law", "Case-based Learning"],
+      "career_opportunities": ["Legal Support Roles", "Forensic Legal Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-gst",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Goods & Services Tax Law",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on GST law.",
+      "curriculum_highlights": ["GST Law", "Tax Compliance", "Practical Orientation"],
+      "career_opportunities": ["Tax Support Roles", "Legal Support Roles", "Compliance Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-immigration-laws",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Immigration Laws",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on immigration laws.",
+      "curriculum_highlights": ["Immigration Law", "Documentation", "Practical Orientation"],
+      "career_opportunities": ["Legal Support Roles", "Immigration Support", "Compliance Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-infrastructure-laws",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Infrastructure Laws",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on infrastructure laws.",
+      "curriculum_highlights": ["Infrastructure Law", "Contracts", "Regulatory Basics"],
+      "career_opportunities": ["Legal Support Roles", "Infrastructure Compliance Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-insolvency-resolution",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Insolvency Resolution",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on insolvency resolution.",
+      "curriculum_highlights": ["Insolvency Law", "Resolution Process", "Case-based Learning"],
+      "career_opportunities": ["Legal Support Roles", "Insolvency Support", "Compliance Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-international-trade",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - International Trade",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on international trade.",
+      "curriculum_highlights": ["International Trade Law", "Trade Regulations", "Practical Orientation"],
+      "career_opportunities": ["Legal Support Roles", "Trade Compliance Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-financial-services",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Law of Financial Services",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on the law of financial services.",
+      "curriculum_highlights": ["Financial Services Law", "Regulatory Compliance", "Case-based Learning"],
+      "career_opportunities": ["Legal Support Roles", "Financial Compliance Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-mediation",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Mediation",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on mediation.",
+      "curriculum_highlights": ["Mediation Process", "Negotiation", "Dispute Resolution"],
+      "career_opportunities": ["Legal Support Roles", "Mediation Support", "Dispute Resolution Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-trial-courts-para-legal",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Para Legal Services of Trial Courts",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on para legal services of trial courts.",
+      "curriculum_highlights": ["Trial Court Procedures", "Para Legal Services", "Practical Orientation"],
+      "career_opportunities": ["Para Legal Support", "Legal Assistant", "Court Process Support"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-solid-waste-management",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Solid Waste Management & Law",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on solid waste management and law.",
+      "curriculum_highlights": ["Environmental Law", "Solid Waste Management", "Regulatory Basics"],
+      "career_opportunities": ["Legal Support Roles", "Environmental Compliance Support", "Skill enhancement"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    },
+    {
+      "id": "cert-law-trade-mark",
+      "school": "ICFAI Law School",
+      "name": "Certificate Program in Law - Trade Mark",
+      "duration": "As per ICFAI Law School certificate program schedule",
+      "eligibility": "As per ICFAI Law School certificate program norms.",
+      "overview": "A law certificate program focused on trademark law.",
+      "curriculum_highlights": ["Trademark Law", "Intellectual Property Basics", "Practical Orientation"],
+      "career_opportunities": ["IP Legal Support", "Trademark Support", "Legal Assistant"],
+      "admission_process": "As per ICFAI Law School certificate program admissions process."
+    }
+  ]
+}

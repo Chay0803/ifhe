@@ -1,0 +1,9 @@
+{
+  "faqs": [
+    {"question": "Is hostel accommodation compulsory?", "answer": "Hostel accommodation is available and recommended for outstation students, but it is optional. Day scholars can commute using the university transport facility."},
+    {"question": "Can I change my specialization after joining the MBA program?", "answer": "Specialization is typically selected at the end of the first year based on foundational courses and career interests; students should check current specialization-lock policy with the academic office."},
+    {"question": "Is there an entrance exam for the certificate programs?", "answer": "No, certificate programs have direct enrollment without an entrance exam."},
+    {"question": "Are lateral entry admissions available for B.Tech?", "answer": "Yes, lateral entry into the second year is available for diploma holders, subject to seat availability and eligibility criteria."},
+    {"question": "Does IFHE provide education loan assistance?", "answer": "Yes, the admissions office facilitates education loan documentation support through partner banks."}
+  ]
+}

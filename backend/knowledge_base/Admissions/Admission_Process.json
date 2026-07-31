@@ -1,0 +1,33 @@
+{
+  "status": "Admissions are open for 2026.",
+  "apply_now_url": "https://ifheindia.org/online-registration",
+  "steps": [
+    {"step": 1, "title": "Choose program", "detail": "Select the applicable IFHE school and program such as IBS, IcfaiTech, ICFAI Law School, ISArch, ICFAI School of Social Sciences, Bangalore off-campus programs, online programs or distance learning programs."},
+    {"step": 2, "title": "Online application", "detail": "Use the official IFHE online registration / Apply Now link and fill personal, academic and program-preference details."},
+    {"step": 3, "title": "Submit fee and documents", "detail": "Submit the applicable admission/application fee and upload or provide documents requested by the admissions team."},
+    {"step": 4, "title": "Selection process", "detail": "Program-specific shortlisting may use qualifying marks, entrance scores, interview, counselling or other criteria published by the respective school."},
+    {"step": 5, "title": "Offer and enrollment", "detail": "Selected candidates complete fee payment, document verification and enrollment as per the official admission communication."}
+  ],
+  "admission_contacts": [
+    {"unit": "Central Admission Contact", "phone": "18005990767", "telangana": "8498053801", "andhra_pradesh": "9160191166"},
+    {"unit": "MBA Admissions", "office": "IBS Admission Office, Plot No.65, Nagarjuna Hills, Punjagutta, Hyderabad - 500082", "phone": "+91-40-2344 0963", "email": "ibsat@ibsindia.org"},
+    {"unit": "BBA Admissions", "office": "UG Admissions Office, Plot No.65, 3rd Floor, Nagarjuna Hills, Punjagutta, Hyderabad - 500082", "phone": "040-23440966 / 967 / 968", "email": "ifheadmissions@icfaiuniversity.in"},
+    {"unit": "IcfaiTech UG/PG Admissions", "office": "IcfaiTech Hyderabad, IFHE Campus Donthanapally, Shankarapalli Road, Hyderabad - 501203", "phone": "18005990767", "email": "admissions.icfaitech@ifheindia.org"},
+    {"unit": "IcfaiTech City Office", "office": "Plot No.65, Nagarjuna Hills, Punjagutta, Hyderabad - 500082", "phone": "040-23479725 / 040-23479732", "mobile": "8499848444", "call_whatsapp": "9010377002", "email": "admissions.icfaitech@ifheindia.org"},
+    {"unit": "ICFAI Law School", "office": "IFHE Campus, Donthanapally, Shankarapalli Road, Hyderabad - 501203", "phone": "040-23479725 / 040-23479732", "toll_free": "1800-599-0767", "email": "facultyoflaw@ifheindia.org"},
+    {"unit": "Bangalore Admissions Office", "office": "#231, Near Check Post, Mysore Road, Kengeri, Bengaluru - 560060", "toll_free": "1 800 599 0767", "email": "bbaadmissions@ifheindia.org"}
+  ],
+  "student_services": {
+    "phone": "08417-226663 / 08417-226662",
+    "hours": "Monday to Friday, 9:30 AM - 5:30 PM"
+  },
+  "documents_required": [
+    "10th and 12th mark sheets / certificates",
+    "Graduation mark sheets and degree certificate for PG/PhD programs",
+    "Entrance test scorecard if applicable",
+    "Passport size photographs",
+    "Government-issued ID proof",
+    "Category certificate if applicable"
+  ],
+  "note": "Selection process and eligibility vary by program. Applicants should verify the latest program-specific admission criteria from IFHE before applying."
+}
