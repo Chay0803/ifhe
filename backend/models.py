@@ -74,3 +74,11 @@ class Feedback(Base):
     rating = Column(Integer, nullable=False)  # 1 (thumbs down) - 5, or simple 1/-1
     comment = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class AppConfig(Base):
+    __tablename__ = "app_config"
+
+    key = Column(String, primary_key=True)
+    value = Column(Text, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

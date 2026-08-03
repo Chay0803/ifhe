@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 
 from config import get_settings
 from database import init_db
-from routers import chat, user, lead, feedback, navigation
+from routers import chat, user, lead, feedback, navigation, config as config_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
 logger = logging.getLogger("ifhe_chatbot.main")
@@ -139,3 +139,4 @@ app.include_router(user.router)
 app.include_router(lead.router)
 app.include_router(feedback.router)
 app.include_router(navigation.router)
+app.include_router(config_router.router)

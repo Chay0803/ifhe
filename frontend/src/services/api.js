@@ -33,6 +33,8 @@ export const api = {
 
   submitFeedback: (payload) =>
     request("/feedback", { method: "POST", body: JSON.stringify(payload) }),
+
+  getConfig: () => request("/config"),
 };
 
 export default api;

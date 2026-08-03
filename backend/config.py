@@ -55,12 +55,35 @@ def get_settings() -> Settings:
 # STATIC CONFIG — never hallucinated, never routed through RAG or the LLM.
 # Edit these values directly for your institution.
 # ---------------------------------------------------------------------------
+REGISTRATION_LINKS_CONFIG = {
+    "ibs_bba_url": "https://ifheindia.org/Adm2026/student/BBA",
+    "ibs_mba_url": "https://admissions.ibsindia.org/ibsat/registration/index.asp?utm_source=IFHE&utm_medium=IBS%20Hyderabad&utm_campaign=IBSAT2023",
+    "ibs_emba_url": "https://www.ifheindia.org/exmba/",
+    "ibs_phd_url": "https://www.ifheindia.org/IBS-Hyderabad/Admissions/PhD",
+    "icfaitech_ug_url": "https://ifheindia.org/Adm2026/student/icfaitech2026",
+    "icfaitech_pg_url": "https://ifheindia.org/icfaitech/PGAdmissions2026/",
+    "icfaitech_phd_url": "https://www.ifheindia.org/icfaitech/phd-2025/",
+    "law_ug_url": "https://ifheindia.org/Adm2026/student/ILSAT2026",
+    "law_llm_url": "https://ifheindia.org/Adm2026/llm/LLMADM2026",
+    "law_phd_url": "https://ifheindia.org/Adm2026/phdlaw/PhdLawADM2026",
+    "arch_url": "https://ifheindia.org/Adm2026/student/BArch2026",
+    "isoss_url": "https://ifheindia.org/Adm2026/isoss/ISOSSADM2026/",
+    "isoss_phd_econ_url": "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/PhD-Economics/",
+    "isoss_phd_dspp_url": "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/2024/PhD-DSPP2024/",
+    "online_bba_url": "https://online.ifheindia.org/bba/",
+    "online_mba_url": "https://online.ifheindia.org/?utm_source=IFHE-Website&utm_medium=referral",
+    "distance_bba_url": "https://dlp.ifheindia.org/distance-bba",
+    "distance_mba_url": "https://dlp.ifheindia.org/distance-mba",
+    "applicant_login_url": "https://ifheindia.org/Adm2026/student/login",
+    "apply_now_url": "https://ifheindia.org/online-registration",
+}
+
 STATIC_CONFIG = {
     "institution_name": "ICFAI Foundation for Higher Education (IFHE)",
     "phone": "18005990767",
     "email": "ifheadmissions@icfaiuniversity.in",
     "website": "https://www.ifheindia.org",
-    "apply_now_url": "https://admissions.ifheindia.org/apply",
+    "apply_now_url": REGISTRATION_LINKS_CONFIG["apply_now_url"],
     "google_maps_url": "https://maps.google.com/?q=IFHE+Donthanapally+Shankarapalli+Road+Hyderabad",
     "address": "Donthanapally, Shankarapalli Road, Hyderabad, Telangana - 501203",
     "office_hours": "Monday - Saturday, 9:30 AM - 5:30 PM (IST)",
@@ -72,6 +95,17 @@ STATIC_CONFIG = {
         "youtube": "https://youtube.com/@ifheindia",
     },
 }
+
+
+def get_public_config() -> dict:
+    from services.config_service import get_app_config
+
+    stored_config = get_app_config()
+    registration_links = stored_config.get("registration_links", REGISTRATION_LINKS_CONFIG)
+    return {
+        "registration_links": registration_links,
+        "static_config": STATIC_CONFIG,
+    }
 
 # Keyword -> static config key routing table used by the intent/static engine
 STATIC_INTENT_KEYWORDS = {

@@ -1,36 +1,156 @@
-const IBS_BBA_URL = "https://ifheindia.org/Adm2026/student/BBA";
-const IBS_MBA_URL =
-    "https://admissions.ibsindia.org/ibsat/registration/index.asp?utm_source=IFHE&utm_medium=IBS%20Hyderabad&utm_campaign=IBSAT2023";
-const IBS_EMBA_URL = "https://www.ifheindia.org/exmba/";
-const IBS_PHD_URL = "https://www.ifheindia.org/IBS-Hyderabad/Admissions/PhD";
+import api from "./api.js";
 
-const ICFAITECH_UG_URL = "https://ifheindia.org/Adm2026/student/icfaitech2026";
-const ICFAITECH_PG_URL = "https://ifheindia.org/icfaitech/PGAdmissions2026/";
-const ICFAITECH_PHD_URL = "https://www.ifheindia.org/icfaitech/phd-2025/";
+function getRuntimeEnv(overrides = {}) {
+    const ViteEnv = typeof import.meta !== "undefined" && import.meta.env ? import.meta.env : {};
+    const runtimeOverrides =
+        typeof window !== "undefined" && window.__IFHE_REGISTRATION_LINKS__
+            ? window.__IFHE_REGISTRATION_LINKS__
+            : {};
 
-const LAW_UG_URL = "https://ifheindia.org/Adm2026/student/ILSAT2026";
-const LAW_LLM_URL = "https://ifheindia.org/Adm2026/llm/LLMADM2026";
-const LAW_PHD_URL = "https://ifheindia.org/Adm2026/phdlaw/PhdLawADM2026";
+    return {
+        ...ViteEnv,
+        ...runtimeOverrides,
+        ...overrides,
+    };
+}
 
-const ARCH_URL = "https://ifheindia.org/Adm2026/student/BArch2026";
+export function buildRegistrationLinkConfig(overrides = {}) {
+    const env = getRuntimeEnv(overrides);
 
-const ISOSS_URL = "https://ifheindia.org/Adm2026/isoss/ISOSSADM2026/";
-const ISOSS_PHD_ECON_URL =
-    "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/PhD-Economics/";
-const ISOSS_PHD_DSPP_URL =
-    "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/2024/PhD-DSPP2024/";
+    return {
+        ibsBbaUrl: env.VITE_IBS_BBA_URL || env.ibsBbaUrl || "https://ifheindia.org/Adm2026/student/BBA",
+        ibsMbaUrl:
+            env.VITE_IBS_MBA_URL ||
+            env.ibsMbaUrl ||
+            "https://admissions.ibsindia.org/ibsat/registration/index.asp?utm_source=IFHE&utm_medium=IBS%20Hyderabad&utm_campaign=IBSAT2023",
+        ibsEmbaUrl: env.VITE_IBS_EMBA_URL || env.ibsEmbaUrl || "https://www.ifheindia.org/exmba/",
+        ibsPhdUrl: env.VITE_IBS_PHD_URL || env.ibsPhdUrl || "https://www.ifheindia.org/IBS-Hyderabad/Admissions/PhD",
 
-const ONLINE_BBA_URL = "https://online.ifheindia.org/bba/";
-const ONLINE_MBA_URL = "https://online.ifheindia.org/?utm_source=IFHE-Website&utm_medium=referral";
-const DISTANCE_BBA_URL = "https://dlp.ifheindia.org/distance-bba";
-const DISTANCE_MBA_URL = "https://dlp.ifheindia.org/distance-mba";
-const APPLICANT_LOGIN_URL = "https://ifheindia.org/Adm2026/student/login";
+        icfaitechUgUrl:
+            env.VITE_ICFAITECH_UG_URL ||
+            env.icfaitechUgUrl ||
+            "https://ifheindia.org/Adm2026/student/icfaitech2026",
+        icfaitechPgUrl:
+            env.VITE_ICFAITECH_PG_URL ||
+            env.icfaitechPgUrl ||
+            "https://ifheindia.org/icfaitech/PGAdmissions2026/",
+        icfaitechPhdUrl:
+            env.VITE_ICFAITECH_PHD_URL ||
+            env.icfaitechPhdUrl ||
+            "https://www.ifheindia.org/icfaitech/phd-2025/",
+
+        lawUgUrl: env.VITE_LAW_UG_URL || env.lawUgUrl || "https://ifheindia.org/Adm2026/student/ILSAT2026",
+        lawLlmUrl: env.VITE_LAW_LLM_URL || env.lawLlmUrl || "https://ifheindia.org/Adm2026/llm/LLMADM2026",
+        lawPhdUrl: env.VITE_LAW_PHD_URL || env.lawPhdUrl || "https://ifheindia.org/Adm2026/phdlaw/PhdLawADM2026",
+
+        archUrl: env.VITE_ARCH_URL || env.archUrl || "https://ifheindia.org/Adm2026/student/BArch2026",
+
+        isossUrl: env.VITE_ISOSS_URL || env.isossUrl || "https://ifheindia.org/Adm2026/isoss/ISOSSADM2026/",
+        isossPhdEconUrl:
+            env.VITE_ISOSS_PHD_ECON_URL ||
+            env.isossPhdEconUrl ||
+            "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/PhD-Economics/",
+        isossPhdDsppUrl:
+            env.VITE_ISOSS_PHD_DSPP_URL ||
+            env.isossPhdDsppUrl ||
+            "https://www.ifheindia.org/ICFAI-School-of-Social-Sciences/Admissions/2024/PhD-DSPP2024/",
+
+        onlineBbaUrl: env.VITE_ONLINE_BBA_URL || env.onlineBbaUrl || "https://online.ifheindia.org/bba/",
+        onlineMbaUrl:
+            env.VITE_ONLINE_MBA_URL ||
+            env.onlineMbaUrl ||
+            "https://online.ifheindia.org/?utm_source=IFHE-Website&utm_medium=referral",
+        distanceBbaUrl: env.VITE_DISTANCE_BBA_URL || env.distanceBbaUrl || "https://dlp.ifheindia.org/distance-bba",
+        distanceMbaUrl: env.VITE_DISTANCE_MBA_URL || env.distanceMbaUrl || "https://dlp.ifheindia.org/distance-mba",
+        applicantLoginUrl:
+            env.VITE_APPLICANT_LOGIN_URL ||
+            env.applicantLoginUrl ||
+            "https://ifheindia.org/Adm2026/student/login",
+    };
+}
+
+let REGISTRATION_LINK_CONFIG = buildRegistrationLinkConfig();
+let REGISTRATION_LINK_CONFIG_READY = false;
+let REGISTRATION_LINK_CONFIG_PROMISE = null;
+
+async function hydrateRegistrationLinkConfig() {
+    if (REGISTRATION_LINK_CONFIG_READY) {
+        return REGISTRATION_LINK_CONFIG;
+    }
+    if (REGISTRATION_LINK_CONFIG_PROMISE) {
+        return REGISTRATION_LINK_CONFIG_PROMISE;
+    }
+
+    REGISTRATION_LINK_CONFIG_PROMISE = (async () => {
+        try {
+            const backendConfig = await api.getConfig();
+            const backendLinks = backendConfig?.registration_links || {};
+            REGISTRATION_LINK_CONFIG = {
+                ...REGISTRATION_LINK_CONFIG,
+                ibsBbaUrl: backendLinks.ibs_bba_url || REGISTRATION_LINK_CONFIG.ibsBbaUrl,
+                ibsMbaUrl: backendLinks.ibs_mba_url || REGISTRATION_LINK_CONFIG.ibsMbaUrl,
+                ibsEmbaUrl: backendLinks.ibs_emba_url || REGISTRATION_LINK_CONFIG.ibsEmbaUrl,
+                ibsPhdUrl: backendLinks.ibs_phd_url || REGISTRATION_LINK_CONFIG.ibsPhdUrl,
+                icfaitechUgUrl: backendLinks.icfaitech_ug_url || REGISTRATION_LINK_CONFIG.icfaitechUgUrl,
+                icfaitechPgUrl: backendLinks.icfaitech_pg_url || REGISTRATION_LINK_CONFIG.icfaitechPgUrl,
+                icfaitechPhdUrl: backendLinks.icfaitech_phd_url || REGISTRATION_LINK_CONFIG.icfaitechPhdUrl,
+                lawUgUrl: backendLinks.law_ug_url || REGISTRATION_LINK_CONFIG.lawUgUrl,
+                lawLlmUrl: backendLinks.law_llm_url || REGISTRATION_LINK_CONFIG.lawLlmUrl,
+                lawPhdUrl: backendLinks.law_phd_url || REGISTRATION_LINK_CONFIG.lawPhdUrl,
+                archUrl: backendLinks.arch_url || REGISTRATION_LINK_CONFIG.archUrl,
+                isossUrl: backendLinks.isoss_url || REGISTRATION_LINK_CONFIG.isossUrl,
+                isossPhdEconUrl: backendLinks.isoss_phd_econ_url || REGISTRATION_LINK_CONFIG.isossPhdEconUrl,
+                isossPhdDsppUrl: backendLinks.isoss_phd_dspp_url || REGISTRATION_LINK_CONFIG.isossPhdDsppUrl,
+                onlineBbaUrl: backendLinks.online_bba_url || REGISTRATION_LINK_CONFIG.onlineBbaUrl,
+                onlineMbaUrl: backendLinks.online_mba_url || REGISTRATION_LINK_CONFIG.onlineMbaUrl,
+                distanceBbaUrl: backendLinks.distance_bba_url || REGISTRATION_LINK_CONFIG.distanceBbaUrl,
+                distanceMbaUrl: backendLinks.distance_mba_url || REGISTRATION_LINK_CONFIG.distanceMbaUrl,
+                applicantLoginUrl: backendLinks.applicant_login_url || REGISTRATION_LINK_CONFIG.applicantLoginUrl,
+            };
+            REGISTRATION_LINK_CONFIG_READY = true;
+            return REGISTRATION_LINK_CONFIG;
+        } catch (error) {
+            console.warn("Failed to load registration links from backend, using defaults.", error);
+            REGISTRATION_LINK_CONFIG_READY = true;
+            return REGISTRATION_LINK_CONFIG;
+        }
+    })();
+
+    return REGISTRATION_LINK_CONFIG_PROMISE;
+}
+
+void hydrateRegistrationLinkConfig();
+
+const IBS_BBA_URL = REGISTRATION_LINK_CONFIG.ibsBbaUrl;
+const IBS_MBA_URL = REGISTRATION_LINK_CONFIG.ibsMbaUrl;
+const IBS_EMBA_URL = REGISTRATION_LINK_CONFIG.ibsEmbaUrl;
+const IBS_PHD_URL = REGISTRATION_LINK_CONFIG.ibsPhdUrl;
+
+const ICFAITECH_UG_URL = REGISTRATION_LINK_CONFIG.icfaitechUgUrl;
+const ICFAITECH_PG_URL = REGISTRATION_LINK_CONFIG.icfaitechPgUrl;
+const ICFAITECH_PHD_URL = REGISTRATION_LINK_CONFIG.icfaitechPhdUrl;
+
+const LAW_UG_URL = REGISTRATION_LINK_CONFIG.lawUgUrl;
+const LAW_LLM_URL = REGISTRATION_LINK_CONFIG.lawLlmUrl;
+const LAW_PHD_URL = REGISTRATION_LINK_CONFIG.lawPhdUrl;
+
+const ARCH_URL = REGISTRATION_LINK_CONFIG.archUrl;
+
+const ISOSS_URL = REGISTRATION_LINK_CONFIG.isossUrl;
+const ISOSS_PHD_ECON_URL = REGISTRATION_LINK_CONFIG.isossPhdEconUrl;
+const ISOSS_PHD_DSPP_URL = REGISTRATION_LINK_CONFIG.isossPhdDsppUrl;
+
+const ONLINE_BBA_URL = REGISTRATION_LINK_CONFIG.onlineBbaUrl;
+const ONLINE_MBA_URL = REGISTRATION_LINK_CONFIG.onlineMbaUrl;
+const DISTANCE_BBA_URL = REGISTRATION_LINK_CONFIG.distanceBbaUrl;
+const DISTANCE_MBA_URL = REGISTRATION_LINK_CONFIG.distanceMbaUrl;
+const APPLICANT_LOGIN_URL = REGISTRATION_LINK_CONFIG.applicantLoginUrl;
 
 function buildResponse(program, url) {
     return `You can apply for the ${program} program here: ${url}`;
 }
 
-const REGISTRATION_LINKS = [
+let REGISTRATION_LINKS = [
     {
         id: "ibs_bba",
         program: "BBA",
@@ -890,6 +1010,65 @@ const REGISTRATION_LINKS = [
     }
 ];
 
+function getEntryRegistrationUrl(entry, config = REGISTRATION_LINK_CONFIG) {
+    const id = normalize(entry.id);
+    if (id.includes("ibs_bba")) {
+        return config.ibsBbaUrl;
+    }
+    if (id.includes("ibs_mba") || id.includes("ibs_executive_mba")) {
+        return id.includes("ibs_executive_mba") ? config.ibsEmbaUrl : config.ibsMbaUrl;
+    }
+    if (id.includes("ibs_phd")) {
+        return config.ibsPhdUrl;
+    }
+    if (id.includes("icfaitech_b") || id.includes("icfaitech_bca") || id.includes("icfaitech_bsc")) {
+        return config.icfaitechUgUrl;
+    }
+    if (id.includes("icfaitech_m") || id.includes("icfaitech_msc")) {
+        return config.icfaitechPgUrl;
+    }
+    if (id.includes("icfaitech_phd")) {
+        return config.icfaitechPhdUrl;
+    }
+    if (id.includes("isoss_phd_economics") || id.includes("isoss_phd_economics")) {
+        return config.isossPhdEconUrl;
+    }
+    if (id.includes("isoss_phd") || id.includes("development_studies") || id.includes("dspp")) {
+        return config.isossPhdDsppUrl;
+    }
+    if (id.includes("isoss_")) {
+        return config.isossUrl;
+    }
+    if (id.includes("law_b") || id.includes("law_ba") || id.includes("law_baj")) {
+        return config.lawUgUrl;
+    }
+    if (id.includes("law_llm")) {
+        return config.lawLlmUrl;
+    }
+    if (id.includes("law_phd")) {
+        return config.lawPhdUrl;
+    }
+    if (id.includes("arch_")) {
+        return config.archUrl;
+    }
+    if (id.includes("cdoe_distance_mba")) {
+        return config.distanceMbaUrl;
+    }
+    if (id.includes("cdoe_distance_bba")) {
+        return config.distanceBbaUrl;
+    }
+    if (id.includes("online_mba")) {
+        return config.onlineMbaUrl;
+    }
+    if (id.includes("online_bba")) {
+        return config.onlineBbaUrl;
+    }
+    if (id.includes("applicant_login")) {
+        return config.applicantLoginUrl;
+    }
+    return entry.registration_url;
+}
+
 function normalize(text) {
     return text
         ?.toLowerCase()
@@ -924,7 +1103,23 @@ function similarityScore(a, b) {
     return 1 - distance / maxLength;
 }
 
+function refreshRegistrationLinks() {
+    REGISTRATION_LINKS = REGISTRATION_LINKS.map((entry) => ({
+        ...entry,
+        registration_url: getEntryRegistrationUrl(entry),
+        response: buildResponse(entry.program, getEntryRegistrationUrl(entry)),
+    }));
+}
+
 export function findRegistrationLink(program) {
+    if (!REGISTRATION_LINK_CONFIG_READY) {
+        void hydrateRegistrationLinkConfig().then(() => {
+            refreshRegistrationLinks();
+        });
+    } else {
+        refreshRegistrationLinks();
+    }
+
     if (!program) {
         return null;
     }
