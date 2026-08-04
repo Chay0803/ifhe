@@ -19,6 +19,16 @@ Final Response
 
 ## Quick start
 
+**One command:**
+```bash
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+This starts the FastAPI backend and serves the built chatbot frontend from the
+same server. It should open http://localhost:8000 automatically. If it does not,
+open that URL manually. Press `Ctrl+C` in the terminal to stop it.
+
 **Backend:**
 ```bash
 cd backend
@@ -37,7 +47,7 @@ cp .env.example .env        # VITE_API_BASE_URL=http://localhost:8000
 npm run dev
 ```
 
-Visit http://localhost:5173 and click the purple chat bubble.
+Visit http://localhost:8000 and click the purple chat bubble.
 
 ## What's implemented
 

@@ -21,10 +21,11 @@ class Settings(BaseSettings):
 
     embedding_model: str = Field(default="all-MiniLM-L6-v2", alias="EMBEDDING_MODEL")
 
-    allowed_origins: str = Field(default="http://192.168.1.116:5174", alias="ALLOWED_ORIGINS")
+    allowed_origins: str = Field(default="http://localhost:8000,http://127.0.0.1:8000", alias="ALLOWED_ORIGINS")
 
-    frontend_dev_url: str = Field(default="http://192.168.1.116:5174", alias="FRONTEND_DEV_URL")
-    start_frontend: bool = Field(default=True, alias="START_FRONTEND")
+    app_url: str = Field(default="http://localhost:8000", alias="APP_URL")
+    frontend_dev_url: str = Field(default="", alias="FRONTEND_DEV_URL")
+    start_frontend: bool = Field(default=False, alias="START_FRONTEND")
     open_browser: bool = Field(default=True, alias="OPEN_BROWSER")
 
     rag_top_k: int = Field(default=5, alias="RAG_TOP_K")
@@ -37,8 +38,8 @@ class Settings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         origins = [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
-        if self.frontend_dev_url and self.frontend_dev_url not in origins:
-            origins.append(self.frontend_dev_url)
+        if self.app_url and self.app_url not in origins:
+            origins.append(self.app_url)
         return origins
 
     @property

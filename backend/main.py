@@ -1,7 +1,5 @@
 import logging
 
-import atexit
-import subprocess
 import webbrowser
 from pathlib import Path
 
@@ -9,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from config import get_settings
 from database import init_db
@@ -19,8 +18,6 @@ logger = logging.getLogger("ifhe_chatbot.main")
 
 settings = get_settings()
 
-frontend_process: subprocess.Popen | None = None
-
 app = FastAPI(
     title="IFHE AI Admission Counsellor API",
     description="Hybrid (Navigation + Static + RAG) chatbot backend for ICFAI Foundation for Higher Education.",
@@ -28,58 +25,17 @@ app = FastAPI(
 )
 
 
-def _frontend_dir() -> Path:
-    return Path(__file__).resolve().parent.parent / "frontend"
-
-
-def _start_frontend_dev_server() -> None:
-    global frontend_process
-    if not settings.start_frontend:
-        logger.info("Frontend startup disabled by settings.")
-        return
-
-    frontend_dir = _frontend_dir()
-    if not frontend_dir.exists():
-        logger.warning("Frontend directory not found at %s", frontend_dir)
-        return
-
-    try:
-        frontend_process = subprocess.Popen(
-            ["npm", "run", "dev", "--", "--port", "5174"],
-            cwd=str(frontend_dir),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            shell=False,
-        )
-        logger.info("Frontend dev server starting from %s", frontend_dir)
-    except FileNotFoundError:
-        logger.warning("npm executable not found; frontend dev server could not be started.")
-
-
-def _stop_frontend_dev_server() -> None:
-    global frontend_process
-    if frontend_process is None:
-        return
-    try:
-        frontend_process.kill()
-        frontend_process.wait(timeout=5)
-        logger.info("Frontend dev server stopped.")
-    except Exception:
-        logger.warning("Failed to stop frontend dev server cleanly.")
-
-
 def _open_frontend_url() -> None:
     if settings.open_browser:
         try:
-            webbrowser.open(settings.frontend_dev_url)
-            logger.info("Opening frontend in browser: %s", settings.frontend_dev_url)
+            webbrowser.open(settings.app_url)
+            logger.info("Opening frontend in browser: %s", settings.app_url)
         except Exception as exc:
             logger.warning("Could not open browser automatically: %s", exc)
 
 
-@app.get("/", include_in_schema=False)
-def root_redirect():
-    return RedirectResponse(settings.frontend_dev_url)
+def _frontend_dist_dir() -> Path:
+    return Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
 app.add_middleware(
     CORSMiddleware,
@@ -116,17 +72,8 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 def on_startup():
     init_db()
     logger.info("Database initialized.")
-    _start_frontend_dev_server()
     _open_frontend_url()
-    logger.info("IFHE Chatbot API ready. Remember to run `python ingest.py` if the vector store is empty.")
-
-
-a = None
-
-
-@atexit.register
-def on_exit():
-    _stop_frontend_dev_server()
+    logger.info("IFHE Chatbot ready. Remember to run `python ingest.py` if the vector store is empty.")
 
 
 @app.get("/health")
@@ -140,3 +87,13 @@ app.include_router(lead.router)
 app.include_router(feedback.router)
 app.include_router(navigation.router)
 app.include_router(config_router.router)
+
+frontend_dist_dir = _frontend_dist_dir()
+if frontend_dist_dir.exists():
+    app.mount("/", StaticFiles(directory=frontend_dist_dir, html=True), name="frontend")
+else:
+    logger.warning("Frontend build not found at %s. Run `npm run build` inside frontend.", frontend_dist_dir)
+
+    @app.get("/", include_in_schema=False)
+    def missing_frontend():
+        return RedirectResponse("/docs")

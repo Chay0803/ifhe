@@ -27,10 +27,11 @@ cp .env.example .env
 # Build the vector store from knowledge_base/*.json (run once, and again after editing JSON files)
 python ingest.py
 
-# Start the API
+# Start the API and chatbot UI
 uvicorn main:app --reload --port 8000
 ```
 
+Chatbot UI: http://localhost:8000
 API docs: http://localhost:8000/docs
 
 ## Architecture
