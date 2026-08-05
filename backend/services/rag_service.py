@@ -15,6 +15,8 @@ from groq import Groq
 
 from config import get_settings
 from services.vector_store import get_vector_store
+from database import SessionLocal
+from models import KnowledgeChunk
 
 logger = logging.getLogger("ifhe_chatbot.rag")
 settings = get_settings()
@@ -74,11 +76,35 @@ def answer_with_rag(question: str, current_topic: str | None = None) -> tuple[st
 
     context_blocks = []
     sources = []
-    for hit in hits:
-        context_blocks.append(hit["text"])
-        src = hit.get("metadata", {}).get("source_file")
-        if src and src not in sources:
-            sources.append(src)
+
+    # Chroma only stores embeddings + metadata. The actual chunk text lives
+    # in the SQL database (KnowledgeChunk). Look up all returned chunk ids
+    # in a single DB query and map them back to the hits. If a chunk is not
+    # found in the DB, fall back to any `text` or `content` present in the
+    # stored metadata.
+    chunk_ids = [h.get("id") for h in hits]
+    db = SessionLocal()
+    try:
+        db_chunks = db.query(KnowledgeChunk).filter(KnowledgeChunk.id.in_(chunk_ids)).all()
+        chunk_map = {c.id: c for c in db_chunks}
+
+        for hit in hits:
+            cid = hit.get("id")
+            chunk = chunk_map.get(cid)
+            if chunk:
+                context_blocks.append(chunk.text)
+            else:
+                # metadata might include a short snippet under different keys
+                meta = hit.get("metadata", {}) or {}
+                text_fallback = meta.get("text") or meta.get("content") or meta.get("body")
+                if text_fallback:
+                    context_blocks.append(text_fallback)
+
+            src = hit.get("metadata", {}).get("source_file")
+            if src and src not in sources:
+                sources.append(src)
+    finally:
+        db.close()
 
     context_text = "\n\n".join(f"- {c}" for c in context_blocks)
     topic_line = f"Conversation topic so far: {current_topic}\n" if current_topic else ""
