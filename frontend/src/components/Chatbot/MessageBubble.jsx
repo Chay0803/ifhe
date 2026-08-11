@@ -12,8 +12,9 @@ import NavDataCard from "./NavDataCard.jsx";
 import FollowUpSuggestions from "./FollowUpSuggestions.jsx";
 import LeadCapturePrompt from "./LeadCapturePrompt.jsx";
 import KnowMorePrompt from "./KnowMorePrompt.jsx";
+import LeadContactForm from "./LeadContactForm.jsx";
 
-function BotTextBubble({ msg, chat, showBack }) {
+function BotTextBubble({ msg, chat, showBack, suppressBackActions = false }) {
   const [copied, setCopied] = useState(false);
   const [rated, setRated] = useState(null);
 
@@ -57,14 +58,14 @@ function BotTextBubble({ msg, chat, showBack }) {
       <FollowUpSuggestions
         suggestions={msg.suggestions || []}
         onPick={(q) => chat.sendFreeText(q)}
-        showBack={showBack}
+        showBack={showBack && !suppressBackActions}
         onBack={chat.goHome}
       />
     </div>
   );
 }
 
-export default function MessageBubble({ msg, chat, showBack = false }) {
+export default function MessageBubble({ msg, chat, showBack = false, onKnowMore, suppressBackActions = false }) {
   const isUser = msg.role === "user";
 
   if (isUser) {
@@ -116,11 +117,14 @@ export default function MessageBubble({ msg, chat, showBack = false }) {
     case "leadPrompt":
       content = <LeadCapturePrompt onRespond={chat.respondToLeadPrompt} />;
       break;
+    case "leadContactForm":
+      content = <LeadContactForm onSubmit={chat.submitLeadContactForm} />;
+      break;
     case "knowMorePrompt":
-      content = <KnowMorePrompt onKnowMore={chat.showUserDetailsForm} />;
+      content = <KnowMorePrompt onKnowMore={onKnowMore || chat.showUserDetailsForm} />;
       break;
     default:
-      content = <BotTextBubble msg={msg} chat={chat} showBack={showBack} />;
+      content = <BotTextBubble msg={msg} chat={chat} showBack={showBack} suppressBackActions={suppressBackActions} />;
       showBackChips = false;
   }
 
@@ -131,7 +135,7 @@ export default function MessageBubble({ msg, chat, showBack = false }) {
       </div>
       <div>
         {content}
-        {showBackChips && <FollowUpSuggestions showBack onBack={chat.goHome} />}
+        {showBackChips && !suppressBackActions && <FollowUpSuggestions showBack onBack={chat.goHome} />}
       </div>
     </div>
   );

@@ -61,6 +61,11 @@ function buildProgramGroups(programs) {
   return Array.from(groups.values());
 }
 
+function shouldRedirectToPrograms(reply) {
+  if (!reply) return false;
+  return reply.toLowerCase().includes("i couldn't find this information in the ifhe knowledge base");
+}
+
 export function useChat() {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [stage, setStage] = useState("ask_name"); // ask_name | home | form
@@ -70,6 +75,7 @@ export function useChat() {
   const [sessionId, setSessionId] = useState(null);
   const [isTyping, setIsTyping] = useState(false);
   const [pendingRedirectUrl, setPendingRedirectUrl] = useState(null);
+  const [pendingLeadChoice, setPendingLeadChoice] = useState(null);
   const currentProgramContext = useRef(null); // { level, program } for "Ask AI about this course"
 
   const pushMessage = useCallback((msg) => {
@@ -153,7 +159,7 @@ export function useChat() {
         ...formData,
         name: formData.name.trim() || userName,
       };
-      pushMessage({ role: "user", type: "text", content: `${cleanedFormData.name} • ${cleanedFormData.email} • ${cleanedFormData.city}, ${cleanedFormData.state}` });
+      pushMessage({ role: "user", type: "text", content: "Shared my details" });
       setIsTyping(true);
 
       // IMPORTANT: do NOT pass "noopener"/"noreferrer" as window features here.
@@ -248,6 +254,12 @@ export function useChat() {
           intent: res.intent,
           messageId: res.message_id,
         });
+
+        if (shouldRedirectToPrograms(res.reply)) {
+          window.location.href = STATIC_CONFIG_URLS.programs;
+          return;
+        }
+
         if (res.lead_prompt) {
           pushMessage({ role: "bot", type: "leadPrompt" });
         }
@@ -374,7 +386,7 @@ export function useChat() {
 
   // ---------------- Lead capture ----------------
   const respondToLeadPrompt = useCallback(
-    async (choice) => {
+    (choice) => {
       const labelMap = { yes: "Yes, please call me", email: "Email me instead", not_now: "Not now" };
       pushMessage({ role: "user", type: "text", content: labelMap[choice] });
 
@@ -382,37 +394,101 @@ export function useChat() {
         pushMessage({ role: "bot", type: "text", content: "No problem! I'm here whenever you're ready. 😊" });
         return;
       }
+
+      setPendingLeadChoice(choice);
+      pushMessage({
+        role: "bot",
+        type: "leadContactForm",
+      });
+    },
+    [pushMessage]
+  );
+
+  const submitLeadContactForm = useCallback(
+    async ({ email, mobile }) => {
+      const contactMethod = pendingLeadChoice === "yes" ? "call" : "email";
+      pushMessage({ role: "user", type: "text", content: "Shared contact details" });
+      setIsTyping(true);
+
+      let resolvedUserId = user?.id || null;
       try {
+        if (!resolvedUserId) {
+          // Save a minimal user profile for lead tracking when details are not yet collected.
+          const savedUser = await api.saveUser({
+            name: userName?.trim() || "Guest User",
+            email,
+            phone: mobile,
+            city: "NA",
+            state: "NA",
+            prg: currentProgramContext.current?.program?.name || "NA",
+            university: "IFHE",
+          });
+          setUser(savedUser);
+          resolvedUserId = savedUser.id;
+        }
+
         await api.submitLead({
-          user_id: user?.id,
+          user_id: resolvedUserId,
           session_id: sessionId,
           interest_topic: currentProgramContext.current?.program?.name || null,
-          contact_method: choice === "yes" ? "call" : "email",
+          contact_method: contactMethod,
         });
+
+        setPendingLeadChoice(null);
         pushMessage({
           role: "bot",
           type: "text",
           content:
-            choice === "yes"
+            contactMethod === "call"
               ? "Great! An IFHE Admission Counsellor will call you shortly. 📞"
               : "Great! An IFHE Admission Counsellor will email you shortly. ✉️",
         });
       } catch (err) {
         pushMessage({ role: "bot", type: "text", content: `Couldn't submit that (${err.message}). Please try again.` });
       }
+      finally {
+        setIsTyping(false);
+      }
     },
-    [pushMessage, sessionId, user]
+    [pendingLeadChoice, pushMessage, sessionId, user, userName]
   );
 
   // ---------------- Chat controls ----------------
   const newChat = useCallback(() => {
+    const preservedName = userName.trim();
+
+    setIsTyping(false);
     setSessionId(null);
+    setPendingRedirectUrl(null);
+    setPendingLeadChoice(null);
+    setUser(null);
     currentProgramContext.current = null;
     setInteractionCount(0);
-    setMessages(user ? [{ id: nextId(), role: "bot", type: "text", content: "Starting a new chat! 👋" }] : [WELCOME_MESSAGE]);
-    if (user) pushHomeMenu(user.name.split(" ")[0]);
-    else setStage("ask_name");
-  }, [user, pushHomeMenu]);
+
+    if (preservedName) {
+      setStage("home");
+      setMessages([
+        {
+          id: nextId(),
+          role: "bot",
+          type: "text",
+          content: `Starting a new chat, ${preservedName}! How can I help you now?`,
+        },
+        {
+          id: nextId(),
+          role: "bot",
+          type: "quickActions",
+          content: "How can I help you today?",
+          actions: QUICK_ACTIONS,
+        },
+      ]);
+      return;
+    }
+
+    setUserName("");
+    setStage("ask_name");
+    setMessages([{ ...WELCOME_MESSAGE, id: nextId() }]);
+  }, [userName]);
 
   const sendFeedback = useCallback(async (messageId, rating) => {
     if (!messageId) return;
@@ -436,6 +512,7 @@ export function useChat() {
     selectCourse,
     askAiAboutCourse,
     respondToLeadPrompt,
+    submitLeadContactForm,
     newChat,
     sendFeedback,
     showUserDetailsForm,

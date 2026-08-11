@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     frontend_dev_url: str = Field(default="", alias="FRONTEND_DEV_URL")
     start_frontend: bool = Field(default=False, alias="START_FRONTEND")
     open_browser: bool = Field(default=True, alias="OPEN_BROWSER")
+    wotnot_lead_api_url: str = Field(
+        default="https://www.icfaiuniversity.in/WotnotLeadAPI/Wotnot/PostODLUTM/",
+        alias="WOTNOT_LEAD_API_URL",
+    )
+    wotnot_lead_api_timeout_seconds: int = Field(default=8, alias="WOTNOT_LEAD_API_TIMEOUT_SECONDS")
 
     rag_top_k: int = Field(default=5, alias="RAG_TOP_K")
     lead_trigger_threshold: int = Field(default=2, alias="LEAD_TRIGGER_THRESHOLD")

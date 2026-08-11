@@ -12,6 +12,7 @@ function getStaticConfigUrls() {
 
   return {
     applyNow: env.VITE_APPLY_NOW_URL || env.applyNowUrl || "https://ifheindia.org/online-registration",
+    programs: env.VITE_PROGRAMS_URL || env.programsUrl || "https://www.ifheindia.org/programs",
     website: env.VITE_WEBSITE_URL || env.websiteUrl || "https://www.ifheindia.org",
     googleMaps:
       env.VITE_GOOGLE_MAPS_URL ||

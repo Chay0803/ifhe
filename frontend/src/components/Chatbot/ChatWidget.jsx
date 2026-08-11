@@ -10,11 +10,15 @@ import { useChat } from "../../hooks/useChat.js";
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const [autoScrollEnabled, setAutoScrollEnabled] = useState(true);
+  const [queryBoxHidden, setQueryBoxHidden] = useState(false);
+  const [pendingKnowMoreFreeze, setPendingKnowMoreFreeze] = useState(false);
   const [input, setInput] = useState("");
   const chat = useChat();
   const scrollRef = useRef(null);
 
   const canChat = chat.stage !== "form" && chat.stage !== "completed";
+  const shouldShowAskBar = !queryBoxHidden && chat.stage !== "form";
   const hasSelectedAction = chat.messages.some(
     (msg) => msg.role === "user" && chat.quickActionLabels.includes(msg.content)
   );
@@ -26,8 +30,54 @@ export default function ChatWidget() {
   }, -1) : -1;
 
   useEffect(() => {
+    if (!autoScrollEnabled || !isOpen) return;
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [chat.messages, chat.isTyping]);
+  }, [chat.messages, chat.isTyping, autoScrollEnabled, isOpen]);
+
+  useEffect(() => {
+    if (!pendingKnowMoreFreeze) return;
+    const hasFormMessage = chat.messages.some((msg) => msg.type === "form");
+    if (!hasFormMessage) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+      setAutoScrollEnabled(false);
+      setPendingKnowMoreFreeze(false);
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pendingKnowMoreFreeze, chat.messages]);
+
+  useEffect(() => {
+    // After the Know More form is submitted, resume auto-scroll so
+    // user/bot submission messages are always visible at the bottom.
+    if (!queryBoxHidden) return;
+    if (!chat.isTyping && chat.stage !== "completed") return;
+
+    setAutoScrollEnabled(true);
+    const rafId = window.requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [queryBoxHidden, chat.isTyping, chat.stage, chat.messages]);
+
+  const handleKnowMore = () => {
+    setAutoScrollEnabled(true);
+    setPendingKnowMoreFreeze(true);
+    chat.showUserDetailsForm();
+    setQueryBoxHidden(true);
+  };
+
+  const handleNewChat = () => {
+    chat.newChat();
+    setIsOpen(true);
+    setExpanded(false);
+    setInput("");
+    setAutoScrollEnabled(true);
+    setQueryBoxHidden(false);
+    setPendingKnowMoreFreeze(false);
+  };
 
   const handleSend = (e) => {
     e?.preventDefault();
@@ -58,39 +108,46 @@ export default function ChatWidget() {
               expanded={expanded}
               onToggleExpand={() => setExpanded((v) => !v)}
               onClose={() => undefined}
-              onNewChat={chat.newChat}
+              onNewChat={handleNewChat}
             />
 
-            <div ref={scrollRef} className="flex-1 overflow-y-auto ifhe-scroll px-4 py-4 space-y-3.5">
+            <div
+              ref={scrollRef}
+              className={`flex-1 ifhe-scroll px-4 py-4 space-y-3.5 ${queryBoxHidden ? "overflow-y-hidden" : "overflow-y-auto"}`}
+            >
               {chat.messages.map((msg, index) => (
                 <MessageBubble
                   key={msg.id}
                   msg={msg}
                   chat={chat}
-                  showBack={chat.canGoBack && index === backTargetIndex}
+                  showBack={chat.canGoBack && !queryBoxHidden && index === backTargetIndex}
+                  onKnowMore={handleKnowMore}
+                  suppressBackActions={queryBoxHidden}
                 />
               ))}
               {chat.isTyping && <TypingIndicator />}
             </div>
 
-            <form onSubmit={handleSend} className="shrink-0 border-t border-ifhe-100 bg-white p-3 flex items-center gap-2">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={chat.stage === "ask_name" ? "Please enter your name..." : "Ask about programs, admissions, placements..."}
-                disabled={!canChat}
-                className="flex-1 bg-ifhe-cream/70 rounded-full px-4 py-2.5 text-[13.5px] outline-none focus:ring-2 focus:ring-ifhe-400/40 placeholder:text-ifhe-900/40 disabled:cursor-not-allowed disabled:opacity-60"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || !canChat}
-                className="w-10 h-10 shrink-0 rounded-full bg-ifhe-800 hover:bg-ifhe-900 disabled:opacity-40 text-white flex items-center justify-center transition"
-                aria-label="Send"
-              >
-                <Send size={16} />
-              </button>
-            </form>
+            {shouldShowAskBar && (
+              <form onSubmit={handleSend} className="shrink-0 border-t border-ifhe-100 bg-white p-3 flex items-center gap-2">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder={chat.stage === "ask_name" ? "Please enter your name..." : "Ask about programs, admissions, placements..."}
+                  disabled={!canChat}
+                  className="flex-1 bg-ifhe-cream/70 rounded-full px-4 py-2.5 text-[13.5px] outline-none focus:ring-2 focus:ring-ifhe-400/40 placeholder:text-ifhe-900/40 disabled:cursor-not-allowed disabled:opacity-60"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || !canChat}
+                  className="w-10 h-10 shrink-0 rounded-full bg-ifhe-800 hover:bg-ifhe-900 disabled:opacity-40 text-white flex items-center justify-center transition"
+                  aria-label="Send"
+                >
+                  <Send size={16} />
+                </button>
+              </form>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

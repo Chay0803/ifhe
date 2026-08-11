@@ -2,7 +2,15 @@ from typing import Optional, Literal
 from pydantic import BaseModel, EmailStr, Field, field_validator
 import re
 
-PHONE_RE = re.compile(r"^\+?[0-9]{7,15}$")
+PHONE_RE = re.compile(r"^\+?[1-9][0-9]{6,14}$")
+
+
+def normalize_phone(value: str) -> str:
+    trimmed = value.strip()
+    with_plus = f"+{trimmed[2:]}" if trimmed.startswith("00") else trimmed
+    if with_plus.startswith("+"):
+        return "+" + re.sub(r"\D", "", with_plus[1:])
+    return re.sub(r"\D", "", with_plus)
 
 
 # ---------- User ----------
@@ -16,7 +24,7 @@ class UserCreate(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, v: str) -> str:
-        cleaned = re.sub(r"[ \-\.\(\)]", "", v)
+        cleaned = normalize_phone(v)
         if not PHONE_RE.match(cleaned):
             raise ValueError("Invalid phone number")
         return cleaned

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 import models
 from database import get_db
 from schemas import LeadCreate, LeadOut
+from services.lead_sync_service import sync_lead_capture
 
 router = APIRouter(tags=["Lead"])
 
@@ -27,6 +28,13 @@ def create_lead(payload: LeadCreate, db: Session = Depends(get_db)):
 
         db.commit()
         db.refresh(lead)
+
+        user = None
+        if lead.user_id:
+            user = db.query(models.User).filter_by(id=lead.user_id).first()
+
+        sync_lead_capture(lead, user=user)
+
         return lead
     except Exception as exc:
         db.rollback()

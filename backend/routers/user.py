@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 import models
 from database import get_db
 from schemas import UserCreate, UserOut
+from services.lead_sync_service import sync_user_capture
 
 router = APIRouter(tags=["User"])
 
@@ -40,6 +41,11 @@ async def save_user(request: Request, db: Session = Depends(get_db)):
         db.add(user)
         db.commit()
         db.refresh(user)
+
+        program = str(payload_data.get("prg") or payload_data.get("program") or "").strip() or None
+        university = str(payload_data.get("university") or "").strip() or None
+        sync_user_capture(user, program=program, university=university)
+
         return user
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=exc.errors()) from exc
